@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink-strong: #000000;
+  --ink: #1a1a1a;
+  --green-deep: #1c2e1e;
+  --green-accent: #4d6d47;
+  --green-muted: #5a635a;
+  --green-soft: #738273;
+  --green-faint: #8a9789;
+  --green-oncard: #273629;
+  --line: #e7ece4;
+  --card: #fafbf9;
+  --hover: #f1f3f1;
+  --select: #eaece9;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes context-video-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.01);
+  }
+  45% {
+    transform: translate3d(-0.45%, 0.35%, 0) scale(1.018);
+  }
+  100% {
+    transform: translate3d(0.35%, -0.25%, 0) scale(1.012);
+  }
+}
+
+.context-video-drift {
+  animation: context-video-drift 14s ease-in-out infinite alternate;
+  transform-origin: 72% 48%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deck-title {
+  color: var(--ink-strong);
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+@media (min-width: 768px) {
+  .deck-title {
+    font-size: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .deck-title {
+    font-size: 68px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .deck-title {
+    font-size: 76px;
+  }
+}
+
+.deck-body {
+  color: var(--green-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .deck-body {
+    font-size: 21px;
+  }
+}
